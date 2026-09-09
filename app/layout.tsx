@@ -25,9 +25,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vgil.fr"),
-  title: "Valentin Gil - Portfolio",
+  title: "Valentin Gil - Développeur Web",
   description:
-    "Étudiant de 2e année en BUT Métiers du Multimédia et de l'Internet à l'IUT d'Angoulême.",
+    "Étudiant de 3e année en BUT Métiers du Multimédia et de l'Internet à l'IUT d'Angoulême.",
   icons: {
     icon: [
       { url: "/favicon.ico", type: "image/x-icon" },
@@ -44,11 +44,11 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Valentin Gil - Portfolio",
+    title: "Valentin Gil - Développeur Web",
     description:
-      "Étudiant de 2e année en BUT Métiers du Multimédia et de l'Internet à l'IUT d'Angoulême.",
+      "Étudiant de 3e année en BUT Métiers du Multimédia et de l'Internet à l'IUT d'Angoulême.",
     url: "https://vgil.fr",
-    siteName: "Valentin Gil - Portfolio",
+    siteName: "Valentin Gil - Développeur Web",
     images: [
       {
         url: "/thumbnail.png",
@@ -62,9 +62,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Valentin Gil - Portfolio",
+    title: "Valentin Gil - Développeur Web",
     description:
-      "Étudiant de 2e année en BUT Métiers du Multimédia et de l'Internet à l'IUT d'Angoulême.",
+      "Étudiant de 3e année en BUT Métiers du Multimédia et de l'Internet à l'IUT d'Angoulême.",
     images: ["/thumbnail.png"],
   },
 };
