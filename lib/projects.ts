@@ -71,6 +71,40 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "le-petit-bonhomme-rouge",
+    title: { fr: "Le Petit Bonhomme Rouge", en: "The Little Red Man" },
+    description: {
+      fr: "Court-métrage réalisé pour la 9ᵉ édition du Concours Grand Angle de la Fondation MAIF, dont le thème est l'usage des « nudges » (incitations douces) pour agir sur nos biais cognitifs et nos comportements. Un jeune homme jette son sandwich dans une poubelle devenue un jeu grâce à une animation, puis traverse la route en répondant à ses messages. Le piéton rouge du feu s'anime pour l'alerter, mais trop tard. Il se réveille, et le feu passe au vert. Le film montre qu'un message ludique et bien placé peut changer un geste du quotidien.\n\nMon rôle : acteur, participation au scénario, au découpage technique, au repérage des lieux, à la prise de vue et aux bruitages, au sein d'une équipe de cinq étudiants.",
+      en: "Short film created for the 9th edition of the Concours Grand Angle of the Fondation MAIF, whose theme is the use of \"nudges\" to influence our cognitive biases and behaviors. A young man throws his sandwich into a trash can that has become a game thanks to an animation, then crosses the street while responding to his messages. The red pedestrian light animates to alert him, but it's too late. He wakes up, and the light turns green. The film shows that a playful and well-placed message can change a daily action.\n\nMy role: actor, contribution to the script, technical breakdown, location scouting, filming, and sound effects, as part of a team of five students.",
+    },
+    cardDescription: {
+      fr: "Court-métrage pour le Concours Grand Angle de la Fondation MAIF sur le thème des nudges. Acteur, contribution au scénario, au découpage technique, au repérage et au son.",
+      en: "Short film for the Concours Grand Angle of the Fondation MAIF on the theme of nudges. Actor, contribution to the script, technical breakdown, location scouting, and sound.",
+    },
+    date: { fr: "13/05/2025", en: "2025-05-13" },
+    tags: [
+      { fr: "Vidéo", en: "Video" },
+      { fr: "Court-métrage", en: "Short film" },
+    ],
+    media: [
+      {
+        type: "youtube",
+        videoId: "p9qn_o0ZTe8",
+        poster: "/le-petit-bonhomme-rouge/thumbnail.jpg",
+        alt: {
+          fr: "Miniature de Le Petit Bonhomme Rouge",
+          en: "Thumbnail of The Little Red Man",
+        },
+      },
+    ],
+    links: [
+      {
+        label: { fr: "Voir la page du concours", en: "View the contest page" },
+        url: "https://concoursgrandangle.fondation-maif.fr/video/le-petit-bonhomme-rouge/",
+      },
+    ],
+  },
+  {
     slug: "apf-france-handicap-16",
     title: {
       fr: "APF France Handicap Charente",
@@ -124,40 +158,6 @@ export const projects: Project[] = [
       },
     ],
     links: [],
-  },
-  {
-    slug: "le-petit-bonhomme-rouge",
-    title: { fr: "Le Petit Bonhomme Rouge", en: "The Little Red Man" },
-    description: {
-      fr: "Court-métrage réalisé pour la 9ᵉ édition du Concours Grand Angle de la Fondation MAIF, dont le thème est l'usage des « nudges » (incitations douces) pour agir sur nos biais cognitifs et nos comportements. Un jeune homme jette son sandwich dans une poubelle devenue un jeu grâce à une animation, puis traverse la route en répondant à ses messages. Le piéton rouge du feu s'anime pour l'alerter, mais trop tard. Il se réveille, et le feu passe au vert. Le film montre qu'un message ludique et bien placé peut changer un geste du quotidien.\n\nMon rôle : acteur, participation au scénario, au découpage technique, au repérage des lieux, à la prise de vue et aux bruitages, au sein d'une équipe de cinq étudiants.",
-      en: "Short film created for the 9th edition of the Concours Grand Angle of the Fondation MAIF, whose theme is the use of \"nudges\" to influence our cognitive biases and behaviors. A young man throws his sandwich into a trash can that has become a game thanks to an animation, then crosses the street while responding to his messages. The red pedestrian light animates to alert him, but it's too late. He wakes up, and the light turns green. The film shows that a playful and well-placed message can change a daily action.\n\nMy role: actor, contribution to the script, technical breakdown, location scouting, filming, and sound effects, as part of a team of five students.",
-    },
-    cardDescription: {
-      fr: "Court-métrage pour le Concours Grand Angle de la Fondation MAIF sur le thème des nudges. Acteur, contribution au scénario, au découpage technique, au repérage et au son.",
-      en: "Short film for the Concours Grand Angle of the Fondation MAIF on the theme of nudges. Actor, contribution to the script, technical breakdown, location scouting, and sound.",
-    },
-    date: { fr: "13/05/2025", en: "2025-05-13" },
-    tags: [
-      { fr: "Vidéo", en: "Video" },
-      { fr: "Court-métrage", en: "Short film" },
-    ],
-    media: [
-      {
-        type: "youtube",
-        videoId: "p9qn_o0ZTe8",
-        poster: "/le-petit-bonhomme-rouge/thumbnail.jpg",
-        alt: {
-          fr: "Miniature de Le Petit Bonhomme Rouge",
-          en: "Thumbnail of The Little Red Man",
-        },
-      },
-    ],
-    links: [
-      {
-        label: { fr: "Voir la page du concours", en: "View the contest page" },
-        url: "https://concoursgrandangle.fondation-maif.fr/video/le-petit-bonhomme-rouge/",
-      },
-    ],
   },
   {
     slug: "trailer-mrm",
