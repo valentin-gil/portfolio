@@ -25,7 +25,7 @@ export interface Project {
   description: Record<ProjectLanguage, string>;
   cardDescription?: Record<ProjectLanguage, string>;
   date: Record<ProjectLanguage, string>;
-  tags: string[];
+  tags: Record<ProjectLanguage, string>[];
   media: ProjectMedia[];
   links: {
     label: Record<ProjectLanguage, string>;
@@ -46,12 +46,15 @@ export const projects: Project[] = [
       en: "Short film for the Concours Grand Angle of the Fondation MAIF on the theme of nudges. Actor, contribution to the script, technical breakdown, location scouting, and sound.",
     },
     date: { fr: "13/05/2025", en: "2025-05-13" },
-    tags: ["Vidéo", "Court-métrage"],
+    tags: [
+      { fr: "Vidéo", en: "Video" },
+      { fr: "Court-métrage", en: "Short film" },
+    ],
     media: [
       {
         type: "youtube",
         videoId: "p9qn_o0ZTe8",
-        poster: "/le-petit-bonhomme-rouge.jpg",
+        poster: "/le-petit-bonhomme-rouge/thumbnail.jpg",
         alt: {
           fr: "Miniature de Le Petit Bonhomme Rouge",
           en: "Thumbnail of The Little Red Man",
@@ -66,95 +69,52 @@ export const projects: Project[] = [
     ]
   },
   {
-    slug: "mmi-planning",
-    title: { fr: "MMI Planning", en: "MMI Planning" },
+    slug: "programme-apf",
+    title: { fr: "Programme APF France Handicap", en: "APF France Handicap Planning" },
     description: {
-      fr: "Application web pour consulter son emploi du temps et ceux des autres groupes d'élèves, actualisé en temps réel avec possibilité de partager les cours entre utilisateurs.",
-      en: "Web application to view one's schedule and those of other student groups, updated in real-time with the ability to share classes between users.",
+      fr: "Modèle de carrousel Instagram créé pour APF France handicap, délégation Charente, afin d'annoncer chaque fin de mois le programme des activités du mois suivant.\n\nLe besoin : l'équipe charentaise publie ce post tous les mois, et il lui fallait un support rapide à mettre à jour, cohérent d'un mois à l'autre et fidèle à l'identité de l'association.\n\nCe que j'ai fait : un carrousel de quatre slides (couverture, deux slides de calendrier, slide de contact avec le logo de l'association. Je me suis appuyé sur la charte graphique de l'association et sur la communication du compte national, pour que la délégation s'inscrive dans la même famille visuelle. Chaque activité suit la même structure, avec jour, titre, horaires, tarif si besoin et une icône, pour qu'on la repère d'un coup d'œil. La mise en page est lisible sur mobile et accessible : textes larges, forts contrastes, une information par ligne.\n\nLe résultat : un modèle réutilisable. Pour publier un nouveau programme, l'équipe n'a qu'à changer le mois, les dates et les activités, sans reprendre la mise en page.\n\nMon rôle : conception graphique, adaptation de la charte, création du modèle Canva",
+      en: "Instagram carousel template for APF France handicap Charente to announce the monthly activity program.\n\nThe need: the Charente team publishes this post every month, and they needed a support that is quick to update, consistent from month to month, and faithful to the association's identity.\n\nWhat I did: a four-slide carousel (cover, two calendar slides, contact slide with the association's logo). I relied on the association's graphic charter and the national account's communication so that the delegation fits into the same visual family. Each activity follows the same structure, with day, title, time, price if needed, and an icon for quick recognition. The layout is readable on mobile and accessible: large texts, high contrast, one piece of information per line.\n\nThe result: a reusable template. To publish a new program, the team only needs to change the month, dates, and activities without redoing the layout.\n\nMy role: graphic design, adaptation of the charter, creation of the Canva template.",
     },
     cardDescription: {
-      fr: "Consultez et partagez les emplois du temps des groupes MMI, actualisés en temps réel.",
-      en: "View and share MMI group schedules, updated in real time.",
+      fr: "Modèle de carrousel Instagram pour APF France handicap Charente : le programme mensuel des activités, dans la charte de l'association, simple à réutiliser par l'équipe chaque mois.",
+      en: "Instagram carousel template for APF France handicap Charente: the monthly activity program, in the association's branding, easy for the team to reuse each month.",
     },
-    date: { fr: "08/09/2025", en: "2025-09-08" },
-    tags: ["React", "TypeScript", "Vite"],
+    date: { fr: "27/11/2026", en: "2026-11-27" },
+    tags: [{ fr: "Graphisme", en: "Graphic design" }],
     media: [
       {
-        src: "/mmi-planning-1.png",
+        src: "/programme-apf/1.png",
         type: "image",
         alt: {
-          fr: "Vue de MMI Planning",
-          en: "MMI Planning overview",
+          fr: "Première image du post Instagram du Programme de décembre de l'APF France Handicap délégation Charente",
+          en: "First image of the Instagram post for the December program of APF France Handicap Charente delegation",
         },
       },
       {
-        src: "/mmi-planning-2.png",
+        src: "/programme-apf/2.png",
         type: "image",
         alt: {
-          fr: "Interface de MMI Planning",
-          en: "MMI Planning interface",
+          fr: "Deuxième image du post Instagram du Programme de décembre de l'APF France Handicap délégation Charente",
+          en: "Second image of the Instagram post for the December program of APF France Handicap Charente delegation",
         },
       },
       {
-        src: "/mmi-planning-3.png",
+        src: "/programme-apf/3.png",
         type: "image",
         alt: {
-          fr: "Emploi du temps dans MMI Planning",
-          en: "Schedule in MMI Planning",
+          fr: "Troisième image du post Instagram du Programme de décembre de l'APF France Handicap délégation Charente",
+          en: "Third image of the Instagram post for the December program of APF France Handicap Charente delegation",
         },
       },
+      {
+        src: "/programme-apf/4.png",
+        type: "image",
+        alt: {
+          fr: "Quatrième image du post Instagram du Programme de décembre de l'APF France Handicap délégation Charente",
+          en: "Fourth image of the Instagram post for the December program of APF France Handicap Charente delegation",
+        },
+      }
     ],
-    links: [
-      {
-        label: { fr: "Visiter le site", en: "Visit website" },
-        url: "https://mmi-planning.vgil.fr/",
-      },
-    ],
-  },
-  {
-    slug: "cineroule",
-    title: { fr: "Cineroule", en: "Cineroule" },
-    description: {
-      fr: "Site web interactif permettant aux utilisateurs de voter pour leurs designs d'affiches de films préférés. Interface intuitive avec système de vote en temps réel et options d'accessibilité.",
-      en: "Interactive website allowing users to vote for their favorite movie poster designs. Intuitive interface with real-time voting system and accessibility options.",
-    },
-    cardDescription: {
-      fr: "Un site participatif pour voter pour ses affiches de films préférées.",
-      en: "A community site for voting on favorite movie posters.",
-    },
-    date: { fr: "14/06/2025", en: "2025-06-14" },
-    tags: ["PHP", "CSS", "JavaScript"],
-    media: [
-      {
-        src: "/cineroule-1.png",
-        type: "image",
-        alt: {
-          fr: "Vue de Cineroule",
-          en: "Cineroule overview",
-        },
-      },
-      {
-        src: "/cineroule-2.png",
-        type: "image",
-        alt: {
-          fr: "Interface de Cineroule",
-          en: "Cineroule interface",
-        },
-      },
-      {
-        src: "/cineroule-3.png",
-        type: "image",
-        alt: {
-          fr: "Affiche de film dans Cineroule",
-          en: "Movie poster in Cineroule",
-        },
-      },
-    ],
-    links: [
-      {
-        label: { fr: "Visiter le site", en: "Visit website" },
-        url: "https://vgil.alwaysdata.net/s2-cine-itinerant",
-      },
-    ],
-  },
+    links: []
+  }
 ];

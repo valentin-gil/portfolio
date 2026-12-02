@@ -149,10 +149,10 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           <div className="flex flex-wrap gap-2">
             {project.tags.map((tag) => (
               <span
-                key={tag}
+                key={tag.en}
                 className="px-3 py-1 bg-gray-100 dark:bg-gray-750 text-gray-700 dark:text-gray-300 rounded-full text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
               >
-                {tag}
+                {tag[language]}
               </span>
             ))}
           </div>

@@ -12,11 +12,11 @@ export default function ProjectDetail({ project }: { project: Project }) {
   const { language, t } = useLanguage();
   const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const [visibleOtherProjects, setVisibleOtherProjects] = useState(2);
   const [lightboxSlideDirection, setLightboxSlideDirection] = useState<
     "next" | "previous" | null
   >(null);
   const carouselRef = useRef<HTMLDivElement>(null);
-  const touchStartPosition = useRef<{ x: number; y: number } | null>(null);
   const images = project.media.filter((media) => media.type === "image");
   const videos = project.media.filter((media) => media.type !== "image");
   const visibleImages = images.length > 3 ? images.slice(0, 4) : images;
@@ -50,6 +50,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
   useEffect(() => {
     closeLightbox();
     setActiveSlideIndex(0);
+    setVisibleOtherProjects(2);
     carouselRef.current?.scrollTo({ left: 0 });
   }, [closeLightbox, project.slug]);
 
@@ -277,10 +278,10 @@ export default function ProjectDetail({ project }: { project: Project }) {
               <div className="mb-5 flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
                   <span
-                    key={tag}
+                    key={tag.en}
                     className="px-3 py-1 bg-gray-100 dark:bg-gray-750 text-gray-700 dark:text-gray-300 rounded-full text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
                   >
-                    {tag}
+                    {tag[language]}
                   </span>
                 ))}
               </div>
@@ -334,10 +335,39 @@ export default function ProjectDetail({ project }: { project: Project }) {
                 {t.projects.otherProjects}
               </h2>
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                {otherProjects.map((otherProject) => (
+                {otherProjects.slice(0, visibleOtherProjects).map((otherProject) => (
                   <ProjectCard key={otherProject.slug} project={otherProject} />
                 ))}
               </div>
+              {visibleOtherProjects < otherProjects.length && (
+                <div className="mt-10 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setVisibleOtherProjects((count) =>
+                        Math.min(count + 2, otherProjects.length)
+                      )
+                    }
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#191919] px-6 py-3 font-semibold text-white transition-opacity hover:opacity-80 dark:bg-white dark:text-[#191919]"
+                  >
+                    {t.projects.showMore}
+                    <svg
+                      className="h-5 w-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="m6 9 6 6 6-6"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              )}
             </section>
           )}
         </article>
@@ -418,30 +448,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
               </button>
             </>
           )}
-          <div
-            className="relative h-full w-full max-w-6xl touch-pan-y"
-            onTouchStart={(event) => {
-              const touch = event.changedTouches[0];
-              touchStartPosition.current = {
-                x: touch.clientX,
-                y: touch.clientY,
-              };
-            }}
-            onTouchEnd={(event) => {
-              const start = touchStartPosition.current;
-              touchStartPosition.current = null;
-              if (!start) {
-                return;
-              }
-
-              const touch = event.changedTouches[0];
-              const deltaX = touch.clientX - start.x;
-              const deltaY = touch.clientY - start.y;
-              if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
-                moveImage(deltaX < 0 ? 1 : -1);
-              }
-            }}
-          >
+          <div className="relative h-full w-full max-w-6xl">
             <Image
               key={lightboxImage.src}
               src={lightboxImage.src}
