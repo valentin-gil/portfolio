@@ -247,7 +247,7 @@ export const translations = {
         web: "Web",
       },
       description:
-        "Second-year student in Multimedia and Internet Technologies at the Institute of Technology of Angoulême. Passionate about web development and design, I create intuitive and aesthetic user experiences by combining design and development. I am seeking a work-study position for my third year to further develop my technical skills and contribute to real-world digital projects.",
+        "3rd-year student in Multimedia and Internet Technologies at the Institute of Technology of Angoulême. I design media plans, carry out field capture, and create visual content for a departmental, regional, and national association. I am looking for an internship in institutional communication.",
       education: {
         title: "My Education",
         iut: {
@@ -303,7 +303,7 @@ export const translations = {
     },
     footer: {
       description:
-        "Student in Multimedia and Internet Technologies passionate about web development and creating modern and accessible digital experiences.",
+        "3rd-year student in Multimedia and Internet Technologies at the Institute of Technology of Angoulême. Capture, visual content creation, and digital communication.",
       navigation: "Navigation",
       contact: {
         title: "Contact & Networks",
