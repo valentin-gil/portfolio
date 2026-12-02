@@ -37,8 +37,8 @@ export const projects: Project[] = [
   {
     slug: "interview-inside-therapeutics",
     title: {
-      fr: "Interview de Thomas Guerinier - Inside Therapeutics",
-      en: "Interview with Thomas Guerinier - Inside Therapeutics",
+      fr: "Interview de Thomas Guerinier",
+      en: "Interview with Thomas Guerinier",
     },
     description: {
       fr: "Vidéo de vulgarisation réalisée en équipe, dans le cadre de ma formation, avec Inside Therapeutics, entreprise de biotechnologie spécialisée en nanomédecine et en production de thérapies à base d'ARN. Le projet répondait à une problématique : comment mettre en valeur les Objectifs de Développement Durable 3 (bonne santé et bien-être) et 9 (industrie, innovation et infrastructures) auprès du grand public grâce aux supports digitaux ?\n\nLe projet : Une vidéo de 2 min 10 à 2 min 40 en 16/9, construite autour de l'interview du CEO, Thomas Guerinier, qui dicte le fil de l'histoire : la naissance de l'entreprise, ses technologies (comme TAMARA, système de microfluidique pour fabriquer des nanoparticules), les difficultés rencontrées et l'impact attendu. L'interview est complétée par des plans de coupe du laboratoire et des témoignages de collaborateurs. L'enjeu : rendre accessible un sujet scientifique complexe, avec un ton humain et un rythme dynamique, intégrés à la direction artistique.\n\nLa préparation : Avant le tournage, nous avons rédigé une note d'intention, un séquencier plan par plan, une liste de questions pour l'interview et la liste du matériel, et nous avons demandé les autorisations de tournage à l'entreprise.\n\nMon rôle : le son. J'ai pris en charge toute la captation sonore le jour du tournage : maniement de la perche, installation et réglage des micros HF, vérification du son pendant les prises. J'ai ensuite réalisé le montage du son de la vidéo.\n\nRésultat : Une vidéo dynamique et accessible, présentée lors de notre soutenance de projet.",
