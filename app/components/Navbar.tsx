@@ -8,7 +8,7 @@ import { ModeToggle } from "./ModeToggle";
 import { useLanguage } from "@/lib/useLanguage";
 
 export default function Navbar() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const [isBurgerAnimated, setIsBurgerAnimated] = useState(false);
@@ -30,6 +30,15 @@ export default function Navbar() {
       document.documentElement.style.overflow = "unset";
     };
   }, [isMenuOpen]);
+
+  useEffect(() => {
+    if (pathname !== "/" || !window.location.hash) {
+      return;
+    }
+
+    const section = document.getElementById(window.location.hash.slice(1));
+    section?.scrollIntoView({ behavior: "smooth" });
+  }, [language, pathname]);
 
   const handleMenuToggle = () => {
     if (isMenuOpen) {
