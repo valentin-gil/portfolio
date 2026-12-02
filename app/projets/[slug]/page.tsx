@@ -22,7 +22,7 @@ export async function generateMetadata({
   }
 
   const title = `${project.title.fr} - Valentin Gil`;
-  const description = project.description.fr;
+  const description = project.description.fr.replace(/\s*\n\s*/g, " ").trim();
   const video = project.media.find((media) => media.type !== "image");
   const image =
     (video?.type === "video" || video?.type === "youtube"

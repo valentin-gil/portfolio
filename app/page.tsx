@@ -506,7 +506,7 @@ export default function Home() {
                       Math.min(count + 2, projects.length)
                     )
                   }
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#191919] dark:bg-white text-white dark:text-[#191919] rounded-lg font-semibold hover:opacity-80 transition-opacity"
+                  className="inline-flex cursor-pointer items-center gap-2 px-6 py-3 bg-[#191919] dark:bg-white text-white dark:text-[#191919] rounded-lg font-semibold hover:opacity-80 transition-opacity"
                 >
                   {t.projects.showMore}
                   <svg
@@ -520,7 +520,7 @@ export default function Home() {
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       strokeWidth={2}
-                      d="M12 5v14m-7-7h14"
+                      d="m6 9 6 6 6-6"
                     />
                   </svg>
                 </button>

@@ -287,7 +287,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
               <p className="mb-3 text-sm text-gray-500 dark:text-gray-400">
                 {project.date[language]}
               </p>
-              <p className="text-lg leading-relaxed text-gray-700 dark:text-gray-300">
+              <p className="whitespace-pre-line text-lg leading-relaxed text-gray-700 dark:text-gray-300">
                 {project.description[language]}
               </p>
             </header>

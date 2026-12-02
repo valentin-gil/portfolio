@@ -19,22 +19,17 @@ function MediaPreview({
   language: "fr" | "en";
 }) {
   if (media.type === "youtube") {
-    if (media.poster) {
-      return (
-        <Image
-          src={media.poster}
-          alt={media.alt[language]}
-          fill
-          sizes="(max-width: 768px) 50vw, 25vw"
-          className="object-cover"
-        />
-      );
-    }
-
     return (
-      <div className="flex h-full items-center justify-center bg-gray-200 text-xl font-bold text-gray-500 dark:bg-[#222] dark:text-gray-400">
-        {title}
-      </div>
+      <Image
+        src={
+          media.poster ??
+          `https://img.youtube.com/vi/${encodeURIComponent(media.videoId)}/hqdefault.jpg`
+        }
+        alt={media.alt[language] || title}
+        fill
+        sizes="(max-width: 768px) 50vw, 25vw"
+        className="object-cover"
+      />
     );
   }
 
@@ -144,8 +139,8 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         <h3 className="text-2xl font-bold text-[#191919] dark:text-white mb-2 translate-y-[-1px]">
           {title}
         </h3>
-        <p className="mb-4 line-clamp-2 text-base leading-relaxed text-gray-700 dark:text-gray-300">
-          {project.description[language]}
+        <p className="mb-4 line-clamp-2 whitespace-pre-line text-base leading-relaxed text-gray-700 dark:text-gray-300">
+          {project.cardDescription?.[language] ?? project.description[language]}
         </p>
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
           <span className="text-sm text-gray-500 dark:text-gray-400">
