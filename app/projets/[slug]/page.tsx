@@ -22,12 +22,7 @@ export async function generateMetadata({
   }
 
   const title = `${project.title.fr} - Valentin Gil`;
-  const description = [
-    project.description.fr,
-    `Date : ${project.date.fr}`,
-    `Catégorie : ${project.category.fr}`,
-    `Tags : ${project.tags.join(", ")}`,
-  ].join(" · ");
+  const description = project.description.fr;
   const video = project.media.find((media) => media.type !== "image");
   const image =
     (video?.type === "video" || video?.type === "youtube"
@@ -65,7 +60,6 @@ export async function generateMetadata({
             project.title.fr,
         },
       ],
-      tags: project.tags,
       ...(videoUrl
         ? {
             videos: [
