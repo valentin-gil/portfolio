@@ -278,15 +278,14 @@ export default function ProjectDetail({ project }: { project: Project }) {
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full bg-gray-200 px-4 py-2 text-sm font-medium text-gray-800 dark:bg-[#2a2a2a] dark:text-gray-200"
+                    className="px-3 py-1 bg-gray-100 dark:bg-gray-750 text-gray-700 dark:text-gray-300 rounded-full text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
               <p className="mb-3 text-sm text-gray-500 dark:text-gray-400">
-                {project.date[language]} <span aria-hidden="true">·</span>{" "}
-                {project.category[language]}
+                {project.date[language]}
               </p>
               <p className="text-lg leading-relaxed text-gray-700 dark:text-gray-300">
                 {project.description[language]}

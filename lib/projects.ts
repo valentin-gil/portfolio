@@ -24,7 +24,6 @@ export interface Project {
   title: Record<ProjectLanguage, string>;
   description: Record<ProjectLanguage, string>;
   date: Record<ProjectLanguage, string>;
-  category: Record<ProjectLanguage, string>;
   tags: string[];
   media: ProjectMedia[];
   links: {
@@ -42,7 +41,6 @@ export const projects: Project[] = [
       en: "Web application to view one's schedule and those of other student groups, updated in real-time with the ability to share classes between users.",
     },
     date: { fr: "08/09/2025", en: "2025-09-08" },
-    category: { fr: "Application web", en: "Web application" },
     tags: ["React", "TypeScript", "Vite"],
     media: [
       {
@@ -85,7 +83,6 @@ export const projects: Project[] = [
       en: "Interactive website allowing users to vote for their favorite movie poster designs. Intuitive interface with real-time voting system and accessibility options.",
     },
     date: { fr: "14/06/2025", en: "2025-06-14" },
-    category: { fr: "Site web participatif", en: "Interactive website" },
     tags: ["PHP", "CSS", "JavaScript"],
     media: [
       {
