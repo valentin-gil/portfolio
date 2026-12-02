@@ -12,6 +12,9 @@ export default function ProjectDetail({ project }: { project: Project }) {
   const { language, t } = useLanguage();
   const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const [imageAspectRatios, setImageAspectRatios] = useState<
+    Record<string, number>
+  >({});
   const [visibleOtherProjects, setVisibleOtherProjects] = useState(2);
   const [lightboxSlideDirection, setLightboxSlideDirection] = useState<
     "next" | "previous" | null
@@ -151,7 +154,8 @@ export default function ProjectDetail({ project }: { project: Project }) {
                       type="button"
                       onClick={() => openImage(index)}
                       aria-label={`${image.alt[language]} — ${t.projects.openImage}`}
-                      className="relative aspect-[4/3] w-[calc(100%-0.75rem)] flex-none snap-start overflow-hidden rounded-2xl bg-black text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                      style={{ aspectRatio: imageAspectRatios[image.src] ?? 4 / 3 }}
+                      className="relative w-[calc(100%-0.75rem)] flex-none snap-start self-start overflow-hidden rounded-2xl bg-black text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                     >
                       <Image
                         src={image.src}
@@ -159,6 +163,18 @@ export default function ProjectDetail({ project }: { project: Project }) {
                         fill
                         priority={index === 0}
                         sizes="(max-width: 639px) 100vw, 0px"
+                        onLoad={(event) => {
+                          const { naturalWidth, naturalHeight } =
+                            event.currentTarget;
+                          if (naturalWidth > 0 && naturalHeight > 0) {
+                            const aspectRatio = naturalWidth / naturalHeight;
+                            setImageAspectRatios((ratios) =>
+                              ratios[image.src] === aspectRatio
+                                ? ratios
+                                : { ...ratios, [image.src]: aspectRatio }
+                            );
+                          }
+                        }}
                         className="object-cover"
                       />
                     </button>
@@ -408,7 +424,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
                 type="button"
                 onClick={() => moveImage(-1)}
                 aria-label={t.projects.previousImage}
-                  className="absolute left-2 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center text-white transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:left-6 sm:flex sm:h-14 sm:w-14"
+                  className="absolute left-2 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center text-white transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:left-6 sm:h-14 sm:w-14"
               >
                 <svg
                   className="h-10 w-10 drop-shadow-md"
@@ -429,7 +445,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
                 type="button"
                 onClick={() => moveImage(1)}
                 aria-label={t.projects.nextImage}
-                  className="absolute right-2 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center text-white transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:right-6 sm:flex sm:h-14 sm:w-14"
+                  className="absolute right-2 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center text-white transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:right-6 sm:h-14 sm:w-14"
               >
                 <svg
                   className="h-10 w-10 drop-shadow-md"

@@ -111,7 +111,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   return (
     <Link
       href={`/projets/${project.slug}`}
-      className="group flex h-[25.5rem] cursor-pointer flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:bg-gray-50 hover:shadow-md sm:h-[25.5rem] md:h-[25.5rem] md:max-lg:h-[25.5rem] dark:bg-[#1a1a1a] dark:hover:bg-[#222222]"
+      className="group flex min-h-[25.5rem] cursor-pointer flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:bg-gray-50 hover:shadow-md sm:min-h-[25.5rem] md:min-h-[25.5rem] md:max-lg:min-h-[25.5rem] dark:bg-[#1a1a1a] dark:hover:bg-[#222222]"
     >
       <div className="group relative h-52 shrink-0 overflow-hidden transition-[height] duration-300 ease-out group-hover:h-56">
         {renderMedia()}
@@ -135,7 +135,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           </div>
         </div>
       </div>
-      <div className="flex min-h-0 flex-1 flex-col p-6">
+      <div className="flex flex-1 flex-col p-6">
         <h3 className="text-2xl font-bold text-[#191919] dark:text-white mb-2 translate-y-[-1px]">
           {title}
         </h3>
