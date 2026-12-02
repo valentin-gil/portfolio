@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Project, ProjectMedia } from "@/lib/projects";
@@ -18,16 +19,50 @@ function MediaPreview({
   title: string;
   language: "fr" | "en";
 }) {
+  const [youtubeThumbnailIndex, setYoutubeThumbnailIndex] = useState(0);
+  const [youtubeThumbnailFailed, setYoutubeThumbnailFailed] = useState(false);
+  const youtubeThumbnailSources =
+    media.type === "youtube"
+      ? [
+          ...(media.poster ? [media.poster] : []),
+          ...["maxresdefault", "sddefault", "hqdefault"].map(
+            (quality) =>
+              `https://img.youtube.com/vi/${encodeURIComponent(media.videoId)}/${quality}.jpg`
+          ),
+        ]
+      : [];
+
   if (media.type === "youtube") {
+    if (youtubeThumbnailFailed) {
+      return (
+        <div className="flex h-full items-center justify-center bg-gray-200 text-xl font-bold text-gray-500 dark:bg-[#222] dark:text-gray-400">
+          {title}
+        </div>
+      );
+    }
+
     return (
       <Image
-        src={
-          media.poster ??
-          `https://img.youtube.com/vi/${encodeURIComponent(media.videoId)}/hqdefault.jpg`
-        }
+        src={youtubeThumbnailSources[youtubeThumbnailIndex]}
         alt={media.alt[language] || title}
         fill
-        sizes="(max-width: 768px) 50vw, 25vw"
+        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 600px"
+        onError={() => {
+          if (youtubeThumbnailIndex < youtubeThumbnailSources.length - 1) {
+            setYoutubeThumbnailIndex((index) => index + 1);
+          } else {
+            setYoutubeThumbnailFailed(true);
+          }
+        }}
+        onLoad={(event) => {
+          if (
+            !media.poster &&
+            event.currentTarget.naturalWidth < 300 &&
+            youtubeThumbnailIndex < youtubeThumbnailSources.length - 1
+          ) {
+            setYoutubeThumbnailIndex((index) => index + 1);
+          }
+        }}
         className="object-cover"
       />
     );
