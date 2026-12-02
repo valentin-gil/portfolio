@@ -25,7 +25,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://vgil.fr/projets/programme-apf</loc>
+    <loc>https://vgil.fr/projets/apf-france-handicap-16</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vgil.fr/projets/trailer-mrm</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

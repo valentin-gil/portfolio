@@ -69,18 +69,18 @@ export const projects: Project[] = [
     ]
   },
   {
-    slug: "programme-apf",
-    title: { fr: "Programme APF France Handicap", en: "APF France Handicap Planning" },
+    slug: "apf-france-handicap-16",
+    title: { fr: "APF France Handicap Charente", en: "APF France Handicap Charente" },
     description: {
-      fr: "Modèle de carrousel Instagram créé pour APF France handicap, délégation Charente, afin d'annoncer chaque fin de mois le programme des activités du mois suivant.\n\nLe besoin : l'équipe charentaise publie ce post tous les mois, et il lui fallait un support rapide à mettre à jour, cohérent d'un mois à l'autre et fidèle à l'identité de l'association.\n\nCe que j'ai fait : un carrousel de quatre slides (couverture, deux slides de calendrier, slide de contact avec le logo de l'association. Je me suis appuyé sur la charte graphique de l'association et sur la communication du compte national, pour que la délégation s'inscrive dans la même famille visuelle. Chaque activité suit la même structure, avec jour, titre, horaires, tarif si besoin et une icône, pour qu'on la repère d'un coup d'œil. La mise en page est lisible sur mobile et accessible : textes larges, forts contrastes, une information par ligne.\n\nLe résultat : un modèle réutilisable. Pour publier un nouveau programme, l'équipe n'a qu'à changer le mois, les dates et les activités, sans reprendre la mise en page.\n\nMon rôle : conception graphique, adaptation de la charte, création du modèle Canva",
-      en: "Instagram carousel template for APF France handicap Charente to announce the monthly activity program.\n\nThe need: the Charente team publishes this post every month, and they needed a support that is quick to update, consistent from month to month, and faithful to the association's identity.\n\nWhat I did: a four-slide carousel (cover, two calendar slides, contact slide with the association's logo). I relied on the association's graphic charter and the national account's communication so that the delegation fits into the same visual family. Each activity follows the same structure, with day, title, time, price if needed, and an icon for quick recognition. The layout is readable on mobile and accessible: large texts, high contrast, one piece of information per line.\n\nThe result: a reusable template. To publish a new program, the team only needs to change the month, dates, and activities without redoing the layout.\n\nMy role: graphic design, adaptation of the charter, creation of the Canva template.",
+      fr: "Projet de communication mené pour APF France handicap, délégation Charente, en équipe de 4 personnes. L'objectif : donner à la délégation une communication plus cohérente, plus visible et alignée avec l'identité de l'association au niveau national.\n\nLa démarche :\n1. Analyse de l'existant : état des lieux des supports et des réseaux de la délégation (contenus, fréquence, ton, forces et faiblesses).\n2. Benchmark : comparaison avec la communication du compte national et d'autres délégations, ainsi que d'associations proches, pour repérer les bonnes pratiques et ce qui fonctionne auprès du public.\n3. Objectifs de communication : définition de ce que la délégation veut obtenir et des publics à toucher.\n4. Plan média : choix des plateformes, des formats et du rythme de publication, selon les objectifs et les ressources de l'équipe.\n5. Création de visuels : conception de supports dans la charte graphique de l'association, dont un modèle de publication mensuelle réutilisable.\n\nUn livrable concret : le modèle du programme mensuel. Carrousel Instagram annonçant chaque mois les activités de la délégation. Il suit la charte de l'association, reste proche de la communication du compte national et peut être repris par l'équipe charentaise sans passer par moi : il suffit de changer le mois, les dates et les activités.\n\nMon rôle : analyse de l'existant, participation à l'élaboration du plan média, conception des visuels (pictogrammes, affiches), conception du modèle de programme mensuel.",
+      en: "Communication project for APF France handicap, Charente delegation, in a team of 4. The goal: give the delegation a more coherent, visible communication aligned with the national association's identity.\n\nThe approach:\n1. Analysis of the existing situation: assessment of the delegation's materials and networks (content, frequency, tone, strengths and weaknesses).\n2. Benchmark: comparison with the national account and other delegations, as well as similar associations, to identify best practices and what works with the audience.\n3. Communication objectives: definition of what the delegation wants to achieve and the target audiences.\n4. Media plan: selection of platforms, formats, and publication rhythm based on objectives and team resources.\n5. Creation of visuals: design of materials following the association's graphic charter, including a reusable monthly publication template.\n\nA tangible deliverable: the monthly program template. An Instagram carousel announcing each month's activities for the delegation. It follows the association's charter, aligns with the national account's communication, and can be reused by the Charente team without my involvement: just change the month, dates, and activities.\n\nMy role: analysis of the existing situation, contribution to media plan development, design of visuals (pictograms, posters), design of the monthly program template.",
     },
     cardDescription: {
-      fr: "Modèle de carrousel Instagram pour APF France handicap Charente : le programme mensuel des activités, dans la charte de l'association, simple à réutiliser par l'équipe chaque mois.",
-      en: "Instagram carousel template for APF France handicap Charente: the monthly activity program, in the association's branding, easy for the team to reuse each month.",
+      fr: "Stratégie de communication pour APF France handicap Charente : analyse de l'existant, benchmark, objectifs, plan média et création de visuels, dont un modèle de programme mensuel réutilisable.",
+      en: "Communication strategy for APF France handicap Charente: analysis of the existing situation, benchmark, objectives, media plan, and creation of visuals, including a reusable monthly program template.",
     },
     date: { fr: "27/11/2026", en: "2026-11-27" },
-    tags: [{ fr: "Graphisme", en: "Graphic design" }],
+    tags: [{fr: "Stratégie de communication", en: "Communication strategy"}, { fr: "Graphisme", en: "Graphic design" }],
     media: [
       {
         src: "/programme-apf/1.png",
@@ -116,5 +116,35 @@ export const projects: Project[] = [
       }
     ],
     links: []
+  },
+  {
+    slug: "trailer-mrm",
+    title: { fr: "Trailer MSF Ranked Masters", en: "MSF Ranked Masters Trailer" },
+    description: {
+      fr: "Trailer d'annonce de la saison 12 des MSF Ranked Masters, tournoi de speedrun Minecraft organisé par Minecraft Speedrun France et diffusé sur Twitch et YouTube.\n\nLe besoin : Annoncer le retour du tournoi (30-31 janvier et 6-7 février) et donner envie de le suivre, avec seulement cinq jours pour tout produire. Il a fallu choisir vite ce que nous voulions montrer et ce qui était réalisable dans ce délai.\n\nL'idée : Montrer une « run » Minecraft typique de bout en bout, en changeant de joueur à chaque plan, voire au milieu d'un plan. Les joueurs sont ceux de l'édition précédente, et des moments du cast officiel font ressentir l'ambiance du direct. Le tout est monté sur une musique entraînante et se termine par les dates du tournoi.\n\nMon rôle : J'ai été chef de projet. J'ai conçu le découpage technique et proposé la majorité des idées. J'ai refait les scènes dans Minecraft avec Replay Mod (outil qui permet de rejouer une séquence en caméra libre), placé les caméras et réalisé les mouvements de caméra de tous les plans. Au montage, j'ai défini la structure de la vidéo et apporté les ajustements, en collaboration avec les deux autres monteurs, et j'ai guidé le monteur principal. J'ai également créé la miniature.",
+      en: "Trailer for the announcement of season 12 of the MSF Ranked Masters, a Minecraft speedrun tournament organized by Minecraft Speedrun France and streamed on Twitch and YouTube.\n\nThe need: Announce the return of the tournament (January 30-31 and February 6-7) and make people want to follow it, with only five days to produce everything. We had to quickly choose what we wanted to show and what was achievable within this timeframe.\n\nThe idea: Show a typical Minecraft run from start to finish, changing players at each shot, or even in the middle of a shot. The players are those from the previous edition, and moments from the official cast convey the live atmosphere. All of this is edited to upbeat music and ends with the tournament dates.\n\nMy role: I was the project manager. I designed the technical breakdown and proposed most of the ideas. I recreated the scenes in Minecraft using Replay Mod (a tool that allows you to replay a sequence in free camera), placed the cameras, and executed all camera movements for every shot. During editing, I defined the video structure and made adjustments in collaboration with two other editors, guiding the lead editor. I also created the thumbnail.",
+    },
+    cardDescription: {
+      fr: "Trailer d'annonce des MSF Ranked Masters, saison 12, réalisé en 5 jours : plans recréés avec Replay Mod, découpage technique, structure du montage et miniature.",
+      en: "Trailer for the announcement of MSF Ranked Masters, season 12, created in 5 days: recreated shots with Replay Mod, technical editing, montage structure and thumbnail."
+  },
+    date: { fr: "01/11/2026", en: "2026-11-01" },
+    tags: [{ fr: "Trailer", en: "Trailer" }, { fr: "Esport", en: "Esport" }, { fr: "Minecraft", en: "Minecraft" }],
+    media: [
+      {
+        type: "youtube",
+        videoId: "Vfa2UsKUlP8",
+        alt: {
+          fr: "Miniature du trailer des MSF Ranked Masters saison 12",
+          en: "Thumbnail of the MSF Ranked Masters season 12 trailer",
+        }
+      }
+    ],
+    links: [
+      {
+        label: { fr: "Voir la vidéo", en: "View the video" },
+        url: "https://youtu.be/Vfa2UsKUlP8",
+      }
+    ]
   }
 ];
