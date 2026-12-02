@@ -21,9 +21,79 @@ export async function generateMetadata({
     return {};
   }
 
+  const title = `${project.title.fr} - Valentin Gil`;
+  const description = [
+    project.description.fr,
+    `Date : ${project.date.fr}`,
+    `Catégorie : ${project.category.fr}`,
+    `Tags : ${project.tags.join(", ")}`,
+  ].join(" · ");
+  const video = project.media.find((media) => media.type !== "image");
+  const image =
+    (video?.type === "video" || video?.type === "youtube"
+      ? video.poster
+      : undefined) ??
+    (video?.type === "youtube"
+      ? `https://img.youtube.com/vi/${encodeURIComponent(video.videoId)}/hqdefault.jpg`
+      : undefined) ??
+    project.media.find((media) => media.type === "image")?.src ??
+    "/thumbnail.png";
+  const videoUrl =
+    video?.type === "youtube"
+      ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.videoId)}`
+      : video?.type === "video"
+        ? video.src
+        : undefined;
+
   return {
-    title: `${project.title.fr} - Valentin Gil`,
-    description: project.description.fr,
+    title,
+    description,
+    alternates: {
+      canonical: `/projets/${project.slug}`,
+    },
+    openGraph: {
+      title,
+      description,
+      url: `/projets/${project.slug}`,
+      siteName: "Valentin Gil - Communication visuelle & création de contenu",
+      locale: "fr_FR",
+      type: "article",
+      images: [
+        {
+          url: image,
+          alt: project.media.find((media) => media.type !== "youtube")?.alt.fr ??
+            project.title.fr,
+        },
+      ],
+      tags: project.tags,
+      ...(videoUrl
+        ? {
+            videos: [
+              {
+                url: videoUrl,
+                ...(video?.type === "youtube"
+                  ? { type: "text/html" }
+                  : video?.type === "video" &&
+                      /\.mp4(?:$|\?)/i.test(video.src)
+                    ? { type: "video/mp4" }
+                    : {}),
+              },
+            ],
+          }
+        : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [
+        {
+          url: image,
+          alt: project.media.find((media) => media.type !== "youtube")?.alt.fr ??
+            project.title.fr,
+        },
+      ],
+    },
   };
 }
 
