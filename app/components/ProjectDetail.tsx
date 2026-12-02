@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
@@ -11,6 +11,9 @@ import { useLanguage } from "@/lib/useLanguage";
 export default function ProjectDetail({ project }: { project: Project }) {
   const { language, t } = useLanguage();
   const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null);
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const touchStartPosition = useRef<{ x: number; y: number } | null>(null);
   const images = project.media.filter((media) => media.type === "image");
   const videos = project.media.filter((media) => media.type !== "image");
   const visibleImages = images.length > 3 ? images.slice(0, 4) : images;
@@ -32,6 +35,8 @@ export default function ProjectDetail({ project }: { project: Project }) {
 
   useEffect(() => {
     setActiveImageIndex(null);
+    setActiveSlideIndex(0);
+    carouselRef.current?.scrollTo({ left: 0 });
   }, [project.slug]);
 
   useEffect(() => {
@@ -100,68 +105,152 @@ export default function ProjectDetail({ project }: { project: Project }) {
             ))}
 
             {visibleImages.length > 0 && (
-              <div
-                className={`grid grid-cols-1 gap-3 sm:grid-cols-2 ${
-                  images.length === 3
-                    ? "sm:grid-rows-[12rem_12rem]"
-                    : images.length > 3
-                      ? "sm:grid-rows-[9rem_9rem_9rem]"
-                      : ""
-                }`}
-              >
-                {visibleImages.map((image, index) => {
-                  const isOverflowPreview = images.length > 3 && index === 3;
-                  const layoutClass =
-                    images.length === 1
-                      ? "aspect-video"
-                      : images.length === 2
-                        ? "aspect-[4/3]"
-                        : index === 0
-                          ? images.length > 3
-                            ? "h-56 sm:row-span-3 sm:h-full"
-                            : "h-56 sm:row-span-2 sm:h-full"
-                          : "h-56 sm:h-auto";
+              <div>
+                <div
+                  ref={carouselRef}
+                  onScroll={(event) => {
+                    const carousel = event.currentTarget;
+                    const slides =
+                      carousel.querySelectorAll<HTMLElement>("[data-slide]");
+                    let nearestIndex = 0;
+                    let nearestDistance = Number.POSITIVE_INFINITY;
 
-                  return (
+                    slides.forEach((slide, index) => {
+                      const distance = Math.abs(
+                        slide.offsetLeft - carousel.scrollLeft
+                      );
+                      if (distance < nearestDistance) {
+                        nearestDistance = distance;
+                        nearestIndex = index;
+                      }
+                    });
+
+                    setActiveSlideIndex(nearestIndex);
+                  }}
+                  className="relative flex snap-x snap-mandatory gap-3 touch-pan-x overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:hidden"
+                >
+                  {images.map((image, index) => (
                     <button
                       key={image.src}
+                      data-slide
                       type="button"
                       onClick={() => setActiveImageIndex(index)}
-                      aria-label={
-                        isOverflowPreview
-                          ? t.projects.viewMorePhotos
-                          : `${image.alt[language]} — ${t.projects.openImage}`
-                      }
-                      className={`relative block w-full overflow-hidden rounded-2xl bg-black text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${layoutClass}`}
+                      aria-label={`${image.alt[language]} — ${t.projects.openImage}`}
+                      className="relative aspect-[4/3] w-[calc(100%-0.75rem)] flex-none snap-start overflow-hidden rounded-2xl bg-black text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                     >
                       <Image
                         src={image.src}
                         alt={image.alt[language]}
                         fill
                         priority={index === 0}
-                        sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 576px"
-                        className={`object-cover ${isOverflowPreview ? "blur-sm" : ""}`}
+                        sizes="(max-width: 639px) 100vw, 0px"
+                        className="object-cover"
                       />
-                      {isOverflowPreview && (
-                        <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/45 text-white">
-                          <svg
-                            className="h-10 w-10"
-                            fill="currentColor"
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                          >
-                            <circle cx="5" cy="12" r="1.8" />
-                            <circle cx="12" cy="12" r="1.8" />
-                            <circle cx="19" cy="12" r="1.8" />
-                          </svg>
-                          <span className="text-sm font-semibold">
-                            +{images.length - 3}
-                          </span>
-                        </span>
-                      )}
                     </button>
-                  );
-                })}
+                  ))}
+                </div>
+
+                {images.length > 1 && (
+                  <div className="mt-4 flex flex-col items-center gap-2 sm:hidden">
+                    <div className="flex items-center justify-center gap-2">
+                      {images.map((image, index) => (
+                        <button
+                          key={image.src}
+                          type="button"
+                          onClick={() => {
+                            const carousel = carouselRef.current;
+                            const slide =
+                              carousel?.querySelectorAll<HTMLElement>(
+                                "[data-slide]"
+                              )[index];
+                            if (carousel && slide) {
+                              carousel.scrollTo({
+                                left: slide.offsetLeft,
+                                behavior: "smooth",
+                              });
+                            }
+                          }}
+                          aria-label={`${index + 1} / ${images.length}`}
+                          aria-current={
+                            activeSlideIndex === index ? "true" : undefined
+                          }
+                          className={`h-1.5 rounded-full transition-all duration-200 ${
+                            activeSlideIndex === index
+                              ? "w-4 bg-gray-900 dark:bg-white"
+                              : "w-1.5 bg-gray-400 dark:bg-gray-600"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <span className="text-sm text-gray-600 dark:text-gray-300">
+                      {activeSlideIndex + 1} / {images.length}
+                    </span>
+                  </div>
+                )}
+
+                <div
+                  className={`hidden grid-cols-1 gap-3 sm:grid sm:grid-cols-2 ${
+                    images.length === 3
+                      ? "sm:grid-rows-[12rem_12rem]"
+                      : images.length > 3
+                        ? "sm:grid-rows-[9rem_9rem_9rem]"
+                        : ""
+                  }`}
+                >
+                  {visibleImages.map((image, index) => {
+                    const isOverflowPreview = images.length > 3 && index === 3;
+                    const layoutClass =
+                      images.length === 1
+                        ? "aspect-video"
+                        : images.length === 2
+                          ? "aspect-[4/3]"
+                          : index === 0
+                            ? images.length > 3
+                              ? "h-56 sm:row-span-3 sm:h-full"
+                              : "h-56 sm:row-span-2 sm:h-full"
+                            : "h-56 sm:h-auto";
+
+                    return (
+                      <button
+                        key={image.src}
+                        type="button"
+                        onClick={() => setActiveImageIndex(index)}
+                        aria-label={
+                          isOverflowPreview
+                            ? t.projects.viewMorePhotos
+                            : `${image.alt[language]} — ${t.projects.openImage}`
+                        }
+                        className={`relative block w-full overflow-hidden rounded-2xl bg-black text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${layoutClass}`}
+                      >
+                        <Image
+                          src={image.src}
+                          alt={image.alt[language]}
+                          fill
+                          priority={index === 0}
+                          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 576px"
+                          className={`object-cover ${isOverflowPreview ? "blur-sm" : ""}`}
+                        />
+                        {isOverflowPreview && (
+                          <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/45 text-white">
+                            <svg
+                              className="h-10 w-10"
+                              fill="currentColor"
+                              viewBox="0 0 24 24"
+                              aria-hidden="true"
+                            >
+                              <circle cx="5" cy="12" r="1.8" />
+                              <circle cx="12" cy="12" r="1.8" />
+                              <circle cx="19" cy="12" r="1.8" />
+                            </svg>
+                            <span className="text-sm font-semibold">
+                              +{images.length - 3}
+                            </span>
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             )}
           </section>
@@ -276,7 +365,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
                 type="button"
                 onClick={() => moveImage(-1)}
                 aria-label={t.projects.previousImage}
-                className="absolute left-2 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center text-white transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:left-6 sm:h-14 sm:w-14"
+                  className="absolute left-2 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center text-white transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:left-6 sm:flex sm:h-14 sm:w-14"
               >
                 <svg
                   className="h-10 w-10 drop-shadow-md"
@@ -297,7 +386,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
                 type="button"
                 onClick={() => moveImage(1)}
                 aria-label={t.projects.nextImage}
-                className="absolute right-2 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center text-white transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:right-6 sm:h-14 sm:w-14"
+                  className="absolute right-2 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center text-white transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:right-6 sm:flex sm:h-14 sm:w-14"
               >
                 <svg
                   className="h-10 w-10 drop-shadow-md"
@@ -316,7 +405,30 @@ export default function ProjectDetail({ project }: { project: Project }) {
               </button>
             </>
           )}
-          <div className="relative h-full w-full max-w-6xl">
+          <div
+            className="relative h-full w-full max-w-6xl touch-pan-y"
+            onTouchStart={(event) => {
+              const touch = event.changedTouches[0];
+              touchStartPosition.current = {
+                x: touch.clientX,
+                y: touch.clientY,
+              };
+            }}
+            onTouchEnd={(event) => {
+              const start = touchStartPosition.current;
+              touchStartPosition.current = null;
+              if (!start) {
+                return;
+              }
+
+              const touch = event.changedTouches[0];
+              const deltaX = touch.clientX - start.x;
+              const deltaY = touch.clientY - start.y;
+              if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+                moveImage(deltaX < 0 ? 1 : -1);
+              }
+            }}
+          >
             <Image
               src={lightboxImage.src}
               alt={lightboxImage.alt[language]}
