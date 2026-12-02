@@ -25,9 +25,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vgil.fr"),
-  title: "Valentin Gil - Développeur Web",
+  title: "Valentin Gil - Communication visuelle & création de contenu",
   description:
-    "Étudiant de 3e année en BUT Métiers du Multimédia et de l'Internet à l'IUT d'Angoulême.",
+    "Étudiant de 3e année en BUT Métiers du Multimédia et de l'Internet à l'IUT d'Angoulême. Captation, création de contenus visuels et communication digitale.",
   icons: {
     icon: [
       { url: "/favicon.ico", type: "image/x-icon" },
@@ -44,11 +44,11 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Valentin Gil - Développeur Web",
+    title: "Valentin Gil - Communication visuelle & création de contenu",
     description:
-      "Étudiant de 3e année en BUT Métiers du Multimédia et de l'Internet à l'IUT d'Angoulême.",
+      "Étudiant de 3e année en BUT Métiers du Multimédia et de l'Internet à l'IUT d'Angoulême. Captation, création de contenus visuels et communication digitale.",
     url: "https://vgil.fr",
-    siteName: "Valentin Gil - Développeur Web",
+    siteName: "Valentin Gil - Communication visuelle & création de contenu",
     images: [
       {
         url: "/thumbnail.png",
@@ -62,9 +62,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Valentin Gil - Développeur Web",
+    title: "Valentin Gil - Communication visuelle & création de contenu",
     description:
-      "Étudiant de 3e année en BUT Métiers du Multimédia et de l'Internet à l'IUT d'Angoulême.",
+      "Étudiant de 3e année en BUT Métiers du Multimédia et de l'Internet à l'IUT d'Angoulême. Captation, création de contenus visuels et communication digitale.",
     images: ["/thumbnail.png"],
   },
 };

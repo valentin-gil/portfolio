@@ -27,9 +27,13 @@ export const translations = {
         webDev: "Développement Web",
         webDesign: "Web Design",
         uxUi: "UX/UI",
+        capture: "Captation",
+        visualCreation: "Création visuelle",
+        digitalCommunication: "Communication digitale",
+        web: "Web",
       },
       description:
-        "Étudiant de 2e année en BUT Métiers du Multimédia et de l'Internet à l'IUT d'Angoulême. Passionné par le développement web et le design, je crée des expériences utilisateur intuitives et esthétiques en combinant design et développement. Je souhaite intégrer une alternance en 3e année afin de mettre en pratique mes compétences techniques et contribuer à des projets digitaux en entreprise.",
+        "Étudiant en 3ᵉ année de BUT Métiers du Multimédia et de l'Internet à l'IUT d'Angoulême. Je conçois des plans média, réalise la captation sur le terrain et crée des contenus visuels pour une structure associative départementale, régionale et nationale. Je recherche un stage en communication institutionnelle.",
       education: {
         title: "Mon parcours",
         iut: {
@@ -53,17 +57,17 @@ export const translations = {
     },
     projects: {
       title: "Projets",
-      seeProject: "Accéder au site",
-      cineroule: {
-        description:
-          "Site web interactif permettant aux utilisateurs de voter pour leurs designs d'affiches de films préférés. Interface intuitive avec système de vote en temps réel et options d'accessibilité.",
-        date: "14/06/2025",
-      },
-      mmiPlanning: {
-        description:
-          "Application web pour consulter son emploi du temps et ceux des autres groupes d'élèves, actualisé en temps réel avec possibilité de partager les cours entre utilisateurs.",
-        date: "08/09/2025",
-      },
+      viewDetails: "Découvrir",
+      showMore: "Afficher plus",
+      backToProjects: "Retour aux projets",
+      projectType: "Type de projet",
+      projectLinks: "Liens du projet",
+      otherProjects: "Autres projets",
+      previousImage: "Photo précédente",
+      nextImage: "Photo suivante",
+      closeImage: "Fermer la photo",
+      openImage: "Agrandir la photo",
+      viewMorePhotos: "Voir les autres photos",
     },
     contact: {
       title: "Contact",
@@ -85,7 +89,7 @@ export const translations = {
     },
     footer: {
       description:
-        "Étudiant en BUT MMI passionné par le développement web et la création d'expériences numériques modernes et accessibles.",
+        "Étudiant de 3e année en BUT Métiers du Multimédia et de l'Internet à l'IUT d'Angoulême. Captation, création de contenus visuels et communication digitale.",
       navigation: "Navigation",
       contact: {
         title: "Contact & Réseaux",
@@ -237,6 +241,10 @@ export const translations = {
         webDev: "Web Development",
         webDesign: "Web Design",
         uxUi: "UX/UI",
+        capture: "Capture",
+        visualCreation: "Visual Creation",
+        digitalCommunication: "Digital Communication",
+        web: "Web",
       },
       description:
         "Second-year student in Multimedia and Internet Technologies at the Institute of Technology of Angoulême. Passionate about web development and design, I create intuitive and aesthetic user experiences by combining design and development. I am seeking a work-study position for my third year to further develop my technical skills and contribute to real-world digital projects.",
@@ -263,17 +271,17 @@ export const translations = {
     },
     projects: {
       title: "Projects",
-      seeProject: "View website",
-      cineroule: {
-        description:
-          "Interactive website allowing users to vote for their favorite movie poster designs. Intuitive interface with real-time voting system and accessibility options.",
-        date: "2025-06-14",
-      },
-      mmiPlanning: {
-        description:
-          "Web application to view one's schedule and those of other student groups, updated in real-time with the ability to share classes between users.",
-        date: "2025-09-08",
-      },
+      viewDetails: "View",
+      showMore: "Show more",
+      backToProjects: "Back to projects",
+      projectType: "Project type",
+      projectLinks: "Project links",
+      otherProjects: "Other projects",
+      previousImage: "Previous photo",
+      nextImage: "Next photo",
+      closeImage: "Close photo",
+      openImage: "Enlarge photo",
+      viewMorePhotos: "View more photos",
     },
     contact: {
       title: "Contact",

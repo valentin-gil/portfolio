@@ -8,6 +8,7 @@ import { ThemeProvider } from "./components/theme-provider";
 import LazyBeams from "./components/LazyBeams";
 import ProjectCard from "./components/ProjectCard";
 import { useLanguage } from "@/lib/useLanguage";
+import { projects } from "@/lib/projects";
 
 export default function Home() {
   const { t } = useLanguage();
@@ -22,6 +23,7 @@ export default function Home() {
   const [submitStatus, setSubmitStatus] = useState<
     "idle" | "success" | "error"
   >("idle");
+  const [visibleProjects, setVisibleProjects] = useState(2);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -338,11 +340,6 @@ export default function Home() {
                     className="object-cover object-top"
                     priority
                   />
-                  <div className="absolute bottom-3 left-3 px-3 py-1.5 bg-black/70 dark:bg-white/80 backdrop-blur-sm rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300">
-                    <p className="text-xs text-white dark:text-black font-medium">
-                      📸 Arthur Binchet
-                    </p>
-                  </div>
                 </div>
               </div>
 
@@ -372,13 +369,13 @@ export default function Home() {
                     {t.about.tags.location}
                   </span>
                   <span className="px-3 sm:px-4 py-1.5 sm:py-2 bg-[#e5e5e5]/80 dark:bg-[#2a2a2a]/80 rounded-full text-xs sm:text-sm font-medium text-[#191919] dark:text-white transition-colors">
-                    {t.about.tags.webDev}
+                    {t.about.tags.capture}
                   </span>
                   <span className="px-3 sm:px-4 py-1.5 sm:py-2 bg-[#e5e5e5]/80 dark:bg-[#2a2a2a]/80 rounded-full text-xs sm:text-sm font-medium text-[#191919] dark:text-white transition-colors">
-                    {t.about.tags.webDesign}
+                    {t.about.tags.visualCreation}
                   </span>
                   <span className="px-3 sm:px-4 py-1.5 sm:py-2 bg-[#e5e5e5]/80 dark:bg-[#2a2a2a]/80 rounded-full text-xs sm:text-sm font-medium text-[#191919] dark:text-white transition-colors">
-                    {t.about.tags.uxUi}
+                    {t.about.tags.digitalCommunication}
                   </span>
                 </div>
 
@@ -496,31 +493,39 @@ export default function Home() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <ProjectCard
-                images={[
-                  "/mmi-planning-1.png",
-                  "/mmi-planning-2.png",
-                  "/mmi-planning-3.png",
-                ]}
-                title="MMI Planning"
-                description={t.projects.mmiPlanning.description}
-                date={t.projects.mmiPlanning.date}
-                tags={["React", "TypeScript", "Vite"]}
-                siteUrl="https://mmi-planning.vgil.fr/"
-              />
-              <ProjectCard
-                images={[
-                  "/cineroule-1.png",
-                  "/cineroule-2.png",
-                  "/cineroule-3.png",
-                ]}
-                title="Cineroule"
-                description={t.projects.cineroule.description}
-                date={t.projects.cineroule.date}
-                tags={["PHP", "CSS", "JavaScript"]}
-                siteUrl="https://vgil.alwaysdata.net/s2-cine-itinerant"
-              />
+              {projects.slice(0, visibleProjects).map((project) => (
+                <ProjectCard key={project.slug} project={project} />
+              ))}
             </div>
+            {visibleProjects < projects.length && (
+              <div className="mt-10 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setVisibleProjects((count) =>
+                      Math.min(count + 2, projects.length)
+                    )
+                  }
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#191919] dark:bg-white text-white dark:text-[#191919] rounded-lg font-semibold hover:opacity-80 transition-opacity"
+                >
+                  {t.projects.showMore}
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M12 5v14m-7-7h14"
+                    />
+                  </svg>
+                </button>
+              </div>
+            )}
           </div>
         </section>
 
