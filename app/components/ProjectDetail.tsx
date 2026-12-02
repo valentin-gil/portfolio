@@ -12,6 +12,9 @@ export default function ProjectDetail({ project }: { project: Project }) {
   const { language, t } = useLanguage();
   const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const [lightboxSlideDirection, setLightboxSlideDirection] = useState<
+    "next" | "previous" | null
+  >(null);
   const carouselRef = useRef<HTMLDivElement>(null);
   const touchStartPosition = useRef<{ x: number; y: number } | null>(null);
   const images = project.media.filter((media) => media.type === "image");
@@ -28,16 +31,27 @@ export default function ProjectDetail({ project }: { project: Project }) {
       const currentIndex = activeImageIndex ?? 0;
       const nextIndex =
         (currentIndex + direction + images.length) % images.length;
+      setLightboxSlideDirection(direction > 0 ? "next" : "previous");
       setActiveImageIndex(nextIndex);
     },
     [activeImageIndex, images.length]
   );
 
-  useEffect(() => {
+  const openImage = (index: number) => {
+    setLightboxSlideDirection(null);
+    setActiveImageIndex(index);
+  };
+
+  const closeLightbox = useCallback(() => {
+    setLightboxSlideDirection(null);
     setActiveImageIndex(null);
+  }, []);
+
+  useEffect(() => {
+    closeLightbox();
     setActiveSlideIndex(0);
     carouselRef.current?.scrollTo({ left: 0 });
-  }, [project.slug]);
+  }, [closeLightbox, project.slug]);
 
   useEffect(() => {
     if (activeImageIndex === null) {
@@ -46,7 +60,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setActiveImageIndex(null);
+        closeLightbox();
       } else if (event.key === "ArrowRight") {
         event.preventDefault();
         moveImage(1);
@@ -64,7 +78,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [activeImageIndex, images.length, moveImage]);
+  }, [activeImageIndex, closeLightbox, images.length, moveImage]);
 
   const currentImageIndex = activeImageIndex ?? 0;
   const lightboxImage =
@@ -134,7 +148,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
                       key={image.src}
                       data-slide
                       type="button"
-                      onClick={() => setActiveImageIndex(index)}
+                      onClick={() => openImage(index)}
                       aria-label={`${image.alt[language]} — ${t.projects.openImage}`}
                       className="relative aspect-[4/3] w-[calc(100%-0.75rem)] flex-none snap-start overflow-hidden rounded-2xl bg-black text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                     >
@@ -214,7 +228,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
                       <button
                         key={image.src}
                         type="button"
-                        onClick={() => setActiveImageIndex(index)}
+                        onClick={() => openImage(index)}
                         aria-label={
                           isOverflowPreview
                             ? t.projects.viewMorePhotos
@@ -341,7 +355,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
           <button
             type="button"
             autoFocus
-            onClick={() => setActiveImageIndex(null)}
+            onClick={closeLightbox}
             aria-label={t.projects.closeImage}
             className="absolute right-4 top-4 z-20 flex h-12 w-12 cursor-pointer items-center justify-center text-white transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:right-8 sm:top-8"
           >
@@ -430,11 +444,18 @@ export default function ProjectDetail({ project }: { project: Project }) {
             }}
           >
             <Image
+              key={lightboxImage.src}
               src={lightboxImage.src}
               alt={lightboxImage.alt[language]}
               fill
               sizes="100vw"
-              className="object-contain"
+              className={`object-contain ${
+                lightboxSlideDirection === "next"
+                  ? "animate-lightbox-slide-next"
+                  : lightboxSlideDirection === "previous"
+                    ? "animate-lightbox-slide-previous"
+                    : ""
+              }`}
             />
           </div>
           {images.length > 1 && (
